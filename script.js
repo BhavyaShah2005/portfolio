@@ -26,10 +26,11 @@
   var pins = {};
   Array.prototype.forEach.call(document.querySelectorAll('[data-pin]'), function (p) { pins[p.getAttribute('data-pin')] = p; });
 
-  var W = 1, H = 1, s0 = 1;
+  var W = 1, H = 1, Hh = 1, s0 = 1;
   function measure() {
     var r = scene.getBoundingClientRect(); W = r.width; H = r.height;
-    s0 = Math.min(H * 0.96 / 768, W * 1.15 / 720);
+    Hh = phone.matches ? H - shotEls[0].getBoundingClientRect().bottom - window.scrollY : H;   // phones frame the opening shot below the intro card
+    s0 = Math.min(Hh * 0.96 / 768, W * 1.15 / 720);
     var avail = (W / s0 - 720) / 2 + 232 - 14;           // room left of his head for the first name
     rig.style.setProperty('--name-size', '100px');
     var per100 = Math.max(n1.offsetWidth, n2.offsetWidth, 1);            // real width of the wider word at 100px, whatever font loaded
@@ -39,9 +40,14 @@
   /* ----- which stop are we at? blend between the two nearest by scroll ----- */
   var shotIndex = 0, weights = {};
   function cameraTarget() {
-    var line = phone.matches ? H + (window.innerHeight - H) * 0.38 : window.innerHeight * 0.5;
+    var line = window.innerHeight * (phone.matches ? 0.9 : 0.5);
     var a = 0, b = 0, t = 0, n = shotEls.length, cs = [];
-    for (var i = 0; i < n; i++) { var r = shotEls[i].getBoundingClientRect(); cs.push((r.top + r.bottom) / 2); }
+    // phones go by each card's top edge, so a shot lands while the gap above its card fills the screen;
+    // the opening shot goes by the bottom of the first screen, so it holds until that screen starts to leave
+    for (var i = 0; i < n; i++) {
+      var r = (phone.matches && !i ? shotEls[0].parentNode : shotEls[i]).getBoundingClientRect();
+      cs.push(phone.matches ? (i ? r.top : r.bottom) : (r.top + r.bottom) / 2);
+    }
     if (line <= cs[0]) { a = b = 0; }
     else if (line >= cs[n - 1]) { a = b = n - 1; }
     else { for (var j = 0; j < n - 1; j++) if (line >= cs[j] && line < cs[j + 1]) { a = j; b = j + 1; t = (line - cs[j]) / (cs[j + 1] - cs[j]); break; } }
@@ -62,10 +68,10 @@
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.top nav a'));
   var lit = null, activeSection = sections[0];
   function onScroll() {
-    var top = phone.matches ? H : 0, line = top + (window.innerHeight - top) * 0.46, best = null, bestD = 1e9;
+    var line = window.innerHeight * 0.46, best = null, bestD = 1e9;
     for (var i = 0; i < focusItems.length; i++) {
       var r = focusItems[i].getBoundingClientRect();
-      if (r.bottom < top || r.top > window.innerHeight) continue;
+      if (r.bottom < 0 || r.top > window.innerHeight) continue;
       var d = Math.abs((r.top + r.bottom) / 2 - line);
       if (d < bestD && d < window.innerHeight * 0.3) { bestD = d; best = focusItems[i]; }
     }
@@ -120,8 +126,9 @@
     var kc = reduce ? 1 : 0.085;
     for (var k = 0; k < KEYS.length; k++) cam[KEYS[k]] += (tgt[KEYS[k]] - cam[KEYS[k]]) * kc;
 
-    var s = s0 * cam.z, rad = cam.r * Math.PI / 180;
-    var px = cam.ax * W, py = cam.ay * H;
+    var Hf = H - (H - Hh) * (weights.hero || 0);   // height to frame in; on phones the opening shot sits below the intro card
+    var s = Math.min(Hf * 0.96 / 768, W * 1.15 / 720) * cam.z, rad = cam.r * Math.PI / 180;
+    var px = cam.ax * W, py = H - Hf + cam.ay * Hf;
     var bottom = py + (768 - cam.fy) * s, need = H + 30 + Math.abs(Math.sin(rad)) * W * 0.5;   // never show below his hem
     if (bottom < need) py += need - bottom;
     rig.style.transform = 'translate(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px) rotate(' + cam.r.toFixed(3) + 'deg) scale(' + s.toFixed(4) + ') translate(' + (-cam.fx).toFixed(2) + 'px,' + (-cam.fy).toFixed(2) + 'px)';
