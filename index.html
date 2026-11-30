@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bhavya Shah Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +17,7 @@
   <div class="rig" id="rig">
     <span class="name first" id="n1">Bhavya</span>
     <span class="name last" id="n2">Shah</span>
-    <img alt="" style="left:64.667px;top:336.667px;width:620.667px;height:431.333px" src="assets/body.webp">
+    <img alt="" src="assets/body.webp">
     <div class="head" id="head">
       <svg viewBox="0 0 720 768">
         <defs>
@@ -34,16 +35,16 @@
         <rect x="378" y="236" width="56" height="41" fill="url(#lidshade)"/>
         <rect class="lid" x="378" y="236" width="56" height="41" fill="url(#lidskin)"/>
       </svg>
-      <img alt="" style="left:210.667px;top:43.667px;width:292.333px;height:361.000px" src="assets/head.webp">
+      <img alt="" src="assets/head.webp">
       <div id="eyeMark"></div>
-      <div class="pin" data-pin="head" style="left:222px;top:52px;width:280px;height:150px"><b>head → skills</b></div>
-      <div class="pin" data-pin="eyes" style="left:292px;top:234px;width:146px;height:46px"><b>eyes → tracking <span id="pinGaze">cursor</span></b></div>
+      <div class="pin" data-pin="head"><b>head → skills</b></div>
+      <div class="pin" data-pin="eyes"><b>eyes → tracking <span id="pinGaze">cursor</span></b></div>
     </div>
-    <div class="pin" data-pin="pocket" style="left:446px;top:594px;width:136px;height:112px"><b>pocket → projects</b></div>
-    <div class="pin ring" data-pin="b1" style="left:306px;top:499px;width:28px;height:28px"><b>2023</b></div>
-    <div class="pin ring" data-pin="b2" style="left:307px;top:607px;width:28px;height:28px"><b>2023 – 27</b></div>
-    <div class="pin ring" data-pin="b3" style="left:215px;top:624px;width:28px;height:28px"><b>2024</b></div>
-    <div class="pin ring" data-pin="b4" style="left:499px;top:624px;width:28px;height:28px"><b>2026</b></div>
+    <div class="pin" data-pin="pocket"><b>pocket → projects</b></div>
+    <div class="pin ring" data-pin="b1"><b>2023</b></div>
+    <div class="pin ring" data-pin="b2"><b>2023 – 27</b></div>
+    <div class="pin ring" data-pin="b3"><b>2024</b></div>
+    <div class="pin ring" data-pin="b4"><b>2026</b></div>
   </div>
   <div class="scrim l" id="scrimL"></div>
   <div class="scrim r" id="scrimR"></div>
@@ -164,11 +165,7 @@
       <p class="eyebrow">05 · Full frame</p>
       <h2 data-look="the contact heading">Say hello</h2>
       <p class="sub">I'm open to internships, full-time roles and freelance work. Message me about back-end projects, Django, or a good bug.</p>
-      <p class="mail">
-          <a href="mailto:bhavyapshah2005@gmail.com">
-              bhavyapshah2005@gmail.com
-          </a>
-      </p>
+      <p class="mail" data-look="my LinkedIn"><a href="https://www.linkedin.com/in/bhavya-shah30" target="_blank" rel="noopener">linkedin.com/in/bhavya-shah30</a></p>
       <div class="links">
         <a href="https://github.com/BhavyaShah2005" target="_blank" rel="noopener" data-look="my GitHub">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/bhavya-shah30" target="_blank" rel="noopener" data-look="my LinkedIn">LinkedIn ↗</a>
