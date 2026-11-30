@@ -42,6 +42,7 @@ a { color: inherit; }
 }
 .rig { position: absolute; left: 0; top: 0; width: 720px; height: 768px; transform-origin: 0 0; --inv: 1; }
 .rig img { position: absolute; display: block; user-select: none; -webkit-user-drag: none; }
+.rig > img { left: 64.667px; top: 336.667px; width: 620.667px; height: 431.333px; }   /* body layer */
 .name {
   position: absolute; top: 215px; transform: translateY(-50%);
   font-family: var(--font-display); font-weight: 800; font-stretch: 76%;
@@ -52,6 +53,7 @@ a { color: inherit; }
 .name.last { left: 486px; color: transparent; -webkit-text-stroke: calc(2px * var(--inv)) var(--cream); }
 .head { position: absolute; inset: 0; transform-origin: 372px 425px; }
 .head svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.head img { left: 210.667px; top: 43.667px; width: 292.333px; height: 361px; }
 #eyeMark { position: absolute; left: 365px; top: 256px; width: 1px; height: 1px; }
 .lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); transition: transform 80ms ease-in; }
 .blink .lid { transform: scaleY(1); }
@@ -61,13 +63,20 @@ a { color: inherit; }
   position: absolute; opacity: 0; pointer-events: none;
   border: calc(1.5px * var(--inv)) dashed var(--copper); border-radius: calc(8px * var(--inv));
 }
-.pin.ring { border-radius: 50%; border-style: solid; box-shadow: 0 0 0 calc(5px * var(--inv)) rgba(232, 160, 106, .22); }
+.pin.ring { width: 28px; height: 28px; border-radius: 50%; border-style: solid; box-shadow: 0 0 0 calc(5px * var(--inv)) rgba(232, 160, 106, .22); }
 .pin b {
   position: absolute; left: 0; bottom: 100%; margin-bottom: calc(6px * var(--inv));
   font: 500 calc(11px * var(--inv))/1 var(--font-mono); letter-spacing: .04em; white-space: nowrap;
   color: var(--deep); background: var(--copper); padding: calc(4px * var(--inv)) calc(6px * var(--inv)); border-radius: calc(3px * var(--inv));
 }
 .pin.ring b { left: 100%; bottom: auto; top: 50%; transform: translateY(-50%); margin: 0 0 0 calc(10px * var(--inv)); }
+[data-pin="head"] { left: 222px; top: 52px; width: 280px; height: 150px; }
+[data-pin="eyes"] { left: 292px; top: 234px; width: 146px; height: 46px; }
+[data-pin="pocket"] { left: 446px; top: 594px; width: 136px; height: 112px; }
+[data-pin="b1"] { left: 306px; top: 499px; }
+[data-pin="b2"] { left: 307px; top: 607px; }
+[data-pin="b3"] { left: 215px; top: 624px; }
+[data-pin="b4"] { left: 499px; top: 624px; }
 
 .scrim { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .scrim.r { background: linear-gradient(to left, rgba(22, 26, 19, .94) 0%, rgba(22, 26, 19, .86) 34%, rgba(22, 26, 19, 0) 66%); }
@@ -83,7 +92,8 @@ a { color: inherit; }
 .top {
   position: fixed; top: 0; left: 0; right: 0; z-index: 5;
   display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-  padding: 20px clamp(16px, 3vw, 40px);
+  padding: 20px clamp(16px, 3vw, 40px) 24px;
+  background: linear-gradient(rgba(22, 26, 19, .85) calc(100% - 24px), rgba(22, 26, 19, 0));   /* solid behind the nav, fades out in the bottom padding: readable over the set and over text passing under it */
   font-family: var(--font-mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
 }
 .top a { text-decoration: none; }
@@ -144,12 +154,12 @@ p { margin: 0 0 1em; }
 .rows .n, .rows .yr { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
 .rows .n { color: var(--copper); }
 .rows .yr { color: var(--dim); }
-.rows h3 { font-size: 24px; font-weight: 700; font-stretch: 85%; letter-spacing: -.01em; }
+.rows h3 { font-size: 24px; font-weight: 700; font-stretch: 85%; letter-spacing: -.01em; line-height: 1.15; }
 .rows p { grid-column: 2 / -1; margin: 2px 0 0; font-size: 15px; color: var(--dim); }
 .rows .tags { grid-column: 2 / -1; font-family: var(--font-mono); font-size: 12px; color: var(--dim); margin-top: 4px; }
 
 .sec.journey { display: block; padding-top: 30vh; padding-bottom: 45vh; }
-.path { list-style: none; margin: 34vh 0 0; padding: 0; display: flex; flex-direction: column; gap: 62vh; }
+.path { list-style: none; margin: calc(50vh - 100px) 0 0; padding: 0;   /* at the first stop the heading sits under the header band, not through the nav */ display: flex; flex-direction: column; gap: 62vh; }
 .path li { opacity: .45; transition: opacity .3s; padding-left: 26px; position: relative; }
 .path li::before { content: ""; position: absolute; left: 0; top: 6px; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--dim); transition: background .3s, border-color .3s, box-shadow .3s; }
 .path li.lit { opacity: 1; }
@@ -166,25 +176,33 @@ p { margin: 0 0 1em; }
 .links a:hover { color: var(--cream); border-bottom-color: var(--copper); }
 footer { margin-top: 56px; font-family: var(--font-mono); font-size: 12px; color: var(--dim); }
 
-/* ---------- phone: the set becomes a window at the top, the writing scrolls under it ---------- */
+/* ---------- phone: chapters. He fills the screen; in the gap before each card the camera finds that part of him ---------- */
 @media (max-width: 860px) {
-  :root { --scene-h: 44vh; }
-  .scene { z-index: 3; box-shadow: 0 12px 28px rgba(0, 0, 0, .35); }
+  html { scroll-padding-top: 100px; }   /* links and keyboard focus land below the fixed header */
   .vignette { box-shadow: inset 0 0 70px 10px rgba(14, 17, 12, .5); }
-  main { padding-top: 44vh; }
-  .top { padding: 12px 14px; font-size: 11px; }
+  .top { padding: 12px 14px 24px; font-size: 11px; }
   .top nav { gap: 2px 12px; }
-  .hud { left: 12px; top: calc(44vh - 26px); bottom: auto; font-size: 10.5px; gap: 4px 10px; flex-wrap: nowrap; white-space: nowrap; }
-  .hud .wide { display: none; }
-  .sec, .hero { min-height: 0; display: block; padding: 44px 20px 60px; }
-  .block, .sec.right .block { width: auto; margin: 0; scroll-margin-top: calc(44vh + 24px); }
+  .hud, .cue { display: none; }
+  .sec, .sec.journey { min-height: 0; display: block; padding: 75svh 12px 0; }   /* the top padding is the gap that shows his next part */
+  .hero { min-height: 100svh; padding: 100px 12px 0; }   /* intro card under the header, him below it */
+  .sec:last-child { padding-bottom: 30svh; }
+  .block, .sec.right .block { width: auto; margin: 0; scroll-margin-top: 0; }
+  .hero-in, .block, #journey > .eyebrow, #journey > h2, .path li { background: rgba(26, 30, 23, .92); }
+  .hero-in, .block { border-radius: 18px; padding: 22px 18px; }
   .hero-in { flex-direction: column; align-items: stretch; }
   .hero-in > div { width: auto; }
   .hero-in .rt { text-align: left; align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
-  .cue { display: none; }
-  .sec.journey { padding: 44px 20px 60px; }
-  .path { margin-top: 30px; gap: 26vh; }
-  .sec:last-child { padding-bottom: 30vh; }
+  /* journey: heading + first button share one card, every later button gets its own gap and card */
+  #journey { background: none; padding: 0; }
+  #journey > .eyebrow { margin: 0; padding: 22px 18px 16px; border-radius: 18px 18px 0 0; }
+  #journey > h2 { margin: 0; padding: 0 18px 6px; }
+  .path { margin: 0; gap: 0; }
+  .path li { opacity: 1; padding: 16px 18px 22px 44px; border-radius: 0 0 18px 18px; }
+  .path li + li { margin-top: 75svh; padding-top: 22px; border-radius: 18px; }
+  .path li::before { left: 18px; top: auto; margin-top: 6px; }
+}
+@media (max-width: 480px) {
+  .kv div { grid-template-columns: 1fr; gap: 2px; }   /* label above value: beside it the value column is too narrow */
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
